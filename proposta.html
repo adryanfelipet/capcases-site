@@ -104,11 +104,15 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 .cab p{margin-top:14px;font-size:17.5px;color:var(--ink2)}
 /* assistência */
 .servs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.servs button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;font:600 15.5px/1.3 var(--b);color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.servs button:hover{border-color:var(--ink3);box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
-.servs .ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.servs button{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:168px;text-align:left;border:0;border-radius:var(--r);padding:18px;font:600 17px/1.25 var(--b);color:#fff;overflow:hidden;isolation:isolate;background:#222}
+.servs button:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover no-repeat;transition:transform .5s ease}
+.servs button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.25) 0%,rgba(10,10,12,.55) 45%,rgba(10,10,12,.88) 100%)}
+.servs button:hover:before{transform:scale(1.05)}
+.servs .ic{width:40px;height:40px;flex:none;border-radius:10px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22)}
 .servs .ic svg{width:20px;height:20px}
-.servs button:after{content:"";margin-left:auto;width:8px;height:8px;border-top:2px solid var(--ink3);border-right:2px solid var(--ink3);transform:rotate(45deg);flex:none}
+.servs .lb{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;width:100%;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.servs .lb i{font-style:normal;font:500 13px/1 var(--b);opacity:.85;white-space:nowrap;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);transition:background .2s}
+.servs button:hover .lb i{background:var(--red);border-color:var(--red);opacity:1}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .passos li{list-style:none;padding:24px;border-right:1px solid var(--line)}
 .passos li:last-child{border-right:0}
@@ -171,6 +175,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 .rod p{font-size:14.5px;line-height:1.7}
 .rod a{text-decoration:none}.rod a:hover{color:#fff}
 .rod .base{margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#7A7A83}
+.rod .cred{margin-top:8px;font-size:11.5px;line-height:1.6;color:#5E5E66}.rod .cred a:hover{color:#B9B9C1}
 .flut{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5)}
 .flut svg{width:27px;height:27px}
 @media (max-width:980px){.nav{display:none}}
@@ -186,7 +191,7 @@ h2{font-size:clamp(28px,3.6vw,40px)}
  .top .bt span{display:none}.top .bt{padding:10px}
  .status{font-size:13px}
  .deps{grid-template-columns:1fr}
- .servs{gap:8px}.servs button{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;font-size:14.5px}.servs button:after{display:none}
+ .servs{gap:8px}.servs button{min-height:140px;padding:14px;font-size:15px}.servs button:last-child{grid-column:1/-1;min-height:120px}.servs .lb i{display:none}
  .provas{gap:16px 22px}
  .faixa .wrap{gap:10px 22px;font-size:14px}
  .op{grid-template-columns:40px 1fr 16px;gap:12px;padding:12px}.op .ic{width:40px;height:40px}
@@ -266,15 +271,15 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest
   <div class="wrap">
     <div class="cab"><span class="olho">Assistência técnica</span><h2>Conserto multimarcas, com orçamento antes de qualquer serviço.</h2><p>Atendimento rápido e peças de qualidade. Escolha o problema para pedir o orçamento.</p></div>
     <div class="servs" id="prob">
-      <button type="button" data-p="Tela quebrada"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="m10 7 2 4-3 2 3 4"/></svg></span>Troca de tela e display</button>
-      <button type="button" data-p="Bateria descarregando rápido"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4"/></svg></span>Troca de bateria</button>
-      <button type="button" data-p="Não carrega"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Conector de carga</button>
-      <button type="button" data-p="Caiu na água"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></span>Desoxidação (caiu na água)</button>
-      <button type="button" data-p="Som ou microfone"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span>Alto-falante e microfone</button>
-      <button type="button" data-p="Câmera"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Câmera traseira ou frontal</button>
-      <button type="button" data-p="Não liga"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>Reparo de placa</button>
-      <button type="button" data-p="Limpeza"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg></span>Limpeza interna e externa</button>
-      <button type="button" data-p="Passar dados para outro celular"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="8" height="14" rx="2"/><rect x="14" y="6" width="8" height="14" rx="2"/><path d="M10 11h4m-2-2 2 2-2 2"/></svg></span>Transferência de dados</button>
+      <button type="button" data-p="Tela quebrada" style="--img:url(img/servicos/tela.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="m10 7 2 4-3 2 3 4"/></svg></span><span class="lb"><span>Troca de tela e display</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Bateria descarregando rápido" style="--img:url(img/servicos/bateria.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4"/></svg></span><span class="lb"><span>Troca de bateria</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Não carrega" style="--img:url(img/servicos/carga.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="lb"><span>Conector de carga</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Caiu na água" style="--img:url(img/servicos/agua.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></span><span class="lb"><span>Desoxidação (caiu na água)</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Som ou microfone" style="--img:url(img/servicos/som.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span><span class="lb"><span>Alto-falante e microfone</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Câmera" style="--img:url(img/servicos/camera.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="lb"><span>Câmera traseira ou frontal</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Não liga" style="--img:url(img/servicos/placa.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span><span class="lb"><span>Reparo de placa</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Limpeza" style="--img:url(img/servicos/limpeza.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg></span><span class="lb"><span>Limpeza interna e externa</span><i>Orçar</i></span></button>
+      <button type="button" data-p="Passar dados para outro celular" style="--img:url(img/servicos/dados.jpg)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="8" height="14" rx="2"/><rect x="14" y="6" width="8" height="14" rx="2"/><path d="M10 11h4m-2-2 2 2-2 2"/></svg></span><span class="lb"><span>Transferência de dados</span><i>Orçar</i></span></button>
     </div>
     <ol class="passos">
       <li><span class="n">1</span><b>Conte o problema</b><span>Envie o modelo e o que aconteceu pelo WhatsApp.</span></li>
@@ -348,6 +353,7 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest
       <div><h3>Contato</h3><p><a href="https://wa.me/5519993287022" target="_blank" rel="noopener">WhatsApp (19) 99328-7022</a><br><a href="https://www.instagram.com/cap_cases/" target="_blank" rel="noopener">Instagram @cap_cases</a><br>Seg a sex 9h às 18h30 · Sáb 9h às 18h</p></div>
     </div>
     <p class="base">© Cap Cases</p>
+    <p class="cred">Fotos dos serviços: <a href="https://www.flickr.com/photos/13907834@N00/8109724310" target="_blank" rel="noopener nofollow">Tela: MSVG</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/23874626@N06/20278404995" target="_blank" rel="noopener nofollow">Bateria: Espen Klem</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/30364433@N05/17342655666" target="_blank" rel="noopener nofollow">Conector: pestoverde</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/32652466@N04/16668034820" target="_blank" rel="noopener nofollow">Desoxidação: Gerrit Schirmer</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/65265630@N03/15416900621" target="_blank" rel="noopener nofollow">Alto-falante: Janitors</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/65265630@N03/13238025965" target="_blank" rel="noopener nofollow">Câmera: Janitors</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/85473033@N00/2877921712" target="_blank" rel="noopener nofollow">Placa: AMagill</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/65265630@N03/15707807341" target="_blank" rel="noopener nofollow">Limpeza: Janitors</a> (CC BY 2.0) · <a href="https://www.flickr.com/photos/157635012@N07/48124824108" target="_blank" rel="noopener nofollow">Dados: Artem Beliaikin</a> (CC0).</p>
   </div>
 </footer>
 <a class="flut" href="https://wa.me/5519993287022" target="_blank" rel="noopener" aria-label="Chamar a Cap Cases no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></a>
