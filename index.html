@@ -61,17 +61,34 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 .prova span{font-size:13.5px;line-height:1.35;color:#9D9DA6}
 .prova .est{color:#FBBC04;font-size:14px;letter-spacing:1px;display:block}
 /* card do seletor */
-.app{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,28px);box-shadow:0 30px 70px -30px rgba(0,0,0,.6);scroll-margin-top:96px}
-.app h2{font-size:22px;margin-bottom:16px;letter-spacing:-.02em}
-.app .passo{font:600 12.5px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.app{background:#fff;color:var(--ink);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);scroll-margin-top:96px}
+.app h2{font-size:22px;margin-bottom:6px;letter-spacing:-.02em}
+.app-top{display:flex;align-items:center;gap:12px;padding:14px clamp(18px,2.4vw,24px);border-bottom:1px solid var(--line);background:#FBFBFA}
+.app-top .wa{width:38px;height:38px;flex:none;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center}
+.app-top .wa svg{width:20px;height:20px}
+.app-top b{display:block;font:600 14.5px/1.2 var(--b)}
+.app-top small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink3);margin-top:3px}
+.app-top small i{width:7px;height:7px;border-radius:50%;background:#1FA855;box-shadow:0 0 0 3px rgba(31,168,85,.18)}
+.app-top small.fechado i{background:#A0A0A8;box-shadow:none}
+.app-top .et{margin-left:auto;font:500 12.5px/1 var(--b);color:var(--ink3);white-space:nowrap}
+.app-bar{height:3px;background:var(--line)}
+.app-bar span{display:block;height:100%;width:50%;background:var(--ink);transition:width .4s ease}
+.app-c{padding:clamp(18px,2.4vw,24px)}
+.app-c .sub{font-size:14.5px;color:var(--ink3);margin-bottom:16px}
+.app-pe{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);background:#FBFBFA}
+.app-pe .est{color:#FBBC04;letter-spacing:1px}
+.app-pe b{color:var(--ink);font-weight:600}
+.app .passo{font:600 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .ops{display:grid;gap:10px}
 .op{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;transition:border-color .2s,background .2s}
-.op:hover{border-color:var(--red);background:var(--red-soft)}
-.op .ic{width:44px;height:44px;border-radius:10px;background:var(--red-soft);display:grid;place-items:center;color:var(--red)}
+.op:hover{border-color:var(--ink);background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.35)}
+.op:hover .ic{background:var(--red);color:#fff}
+.op:hover .seta{color:var(--ink);transform:translateX(2px)}
+.op .ic{width:44px;height:44px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--ink2);transition:background .2s,color .2s}
 .op .ic svg{width:22px;height:22px}
 .op b{display:block;font:600 16px/1.25 var(--b);color:var(--ink)}
 .op small{display:block;font-size:14px;color:var(--ink3);margin-top:2px}
-.op .seta{width:18px;height:18px;color:var(--ink3)}
+.op .seta{width:18px;height:18px;color:#B0B0B8;transition:transform .2s,color .2s}
 .etapa{display:none}.etapa.on{display:block;animation:entra .35s ease-out}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}}
 .voltar{background:none;border:0;color:var(--ink3);font-weight:500;font-size:14px;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:4px 0}
@@ -92,6 +109,34 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 .prev small{display:block;font:600 11.5px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
 .app .bt{width:100%;margin-top:16px;padding:16px 20px;font-size:16px}
 .aviso{font-size:13px;color:var(--ink3);text-align:center;margin-top:10px}
+/* card escuro (versão B) */
+.app{background:#1A1A1E;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:20px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.app-top{background:transparent;border-bottom:1px solid rgba(255,255,255,.08)}
+.app-top b{color:#fff}.app-top small{color:#9D9DA6}.app-top .et{color:#9D9DA6}
+.app-bar{background:rgba(255,255,255,.08)}.app-bar span{background:linear-gradient(90deg,#E3262C,#FF5A5F)}
+.app h2{color:#fff}.app-c .sub{color:#9D9DA6}
+.op{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px}
+.op b{color:#fff}.op small{color:#9D9DA6}
+.op .ic{background:rgba(227,38,44,.14);color:#FF5A5F;border:1px solid rgba(227,38,44,.3)}
+.op:hover{background:rgba(227,38,44,.08);border-color:rgba(227,38,44,.6);box-shadow:none}
+.op:hover .ic{background:#E3262C;color:#fff}
+.op .seta{color:#6E6E78}.op:hover .seta{color:#fff}
+.app-pe{background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.08);color:#9D9DA6}.app-pe b{color:#fff}
+.app{position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04),0 0 90px -20px rgba(227,38,44,.35)}
+.voltar{color:#9D9DA6}.voltar:hover{color:#fff}
+.app .passo{color:#FF6B70}
+.rot{color:#E4E4E8}
+.chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#E4E4E8}
+.chip:hover{border-color:rgba(255,255,255,.35)}
+.chip.sel{background:#E3262C;border-color:#E3262C;color:#fff}
+.campo{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#fff}
+.campo:focus{border-color:rgba(255,255,255,.5);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.campo::placeholder{color:#6E6E78}
+.agua{background:rgba(251,188,4,.1);border-color:rgba(251,188,4,.35);color:#FBE3A1}
+.nota{color:#9D9DA6}
+.prev{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#D4D4DA}
+.prev small{color:#8A8A93}
+.aviso{color:#8A8A93}
 /* marcas */
 .faixa{border-bottom:1px solid var(--line);background:#fff}
 .faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 40px;padding-top:22px;padding-bottom:22px;font:600 15px/1 var(--b);color:var(--ink3)}
@@ -233,9 +278,12 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest
     </div>
 
     <div class="app" id="app" aria-live="polite">
+      <div class="app-top"><span class="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></span><div><b>Atendimento Cap Cases</b><small id="appStatus"><i></i><span id="appStatusTxt">Seg a sáb, 9h às 18h30</span></small></div><span class="et">Etapa <span id="etN">1</span> de 2</span></div>
+      <div class="app-bar" aria-hidden="true"><span id="etBar"></span></div>
+      <div class="app-c">
       <div class="etapa on" data-e="1">
-        <p class="passo">Orçamento pelo WhatsApp</p>
-        <h2>Como podemos ajudar?</h2>
+        <h2>Peça seu orçamento</h2>
+        <p class="sub">Escolha o que você precisa e a mensagem sai pronta.</p>
         <div class="ops">
           <button class="op" type="button" data-tipo="conserto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><b>Conserto</b><small>Tela, bateria, carga, placa e mais</small></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
           <button class="op" type="button" data-tipo="capinha"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="9.5" cy="6.5" r="1.3"/><path d="M10.5 18.5h3"/></svg></span><span><b>Capinha, película ou acessório</b><small>Para o seu modelo</small></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -260,6 +308,8 @@ document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest
         <a class="bt bt-p" id="enviar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Enviar no WhatsApp</a>
         <p class="aviso">Abre o WhatsApp com a mensagem pronta, é só enviar.</p>
       </div>
+      </div>
+      <div class="app-pe"><span class="est" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>5,0</b> · 606 avaliações no Google</span></div>
     </div>
   </div>
 </section>
@@ -369,7 +419,7 @@ var EXTRA={
  perso:{rot:'Como você quer a capinha?',ops:['Com foto','Com nome','Com desenho ou frase','Ainda não sei'],multi:false}};
 var TITULO={capinha:'Capinha, película ou acessório',conserto:'Conserto',perso:'Capinha personalizada'};
 var $=function(s){return document.querySelector(s)},app=$('#app'),et=app.querySelectorAll('.etapa'),modelo=$('#modelo'),nome=$('#nome');
-function etapa(n){et.forEach(function(e){e.classList.toggle('on',e.dataset.e==n)})}
+function etapa(n){et.forEach(function(e){e.classList.toggle('on',e.dataset.e==n)});$('#etN').textContent=n;$('#etBar').style.width=(n*50)+'%'}
 function lista(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||''}
 function montaExtra(){var x=EXTRA[tipo],h='<span class="rot">'+x.rot+'</span><div class="chips" id="ops">'+x.ops.map(function(o){return '<button class="chip'+(sel.indexOf(o)>-1?' sel':'')+'" type="button">'+o+'</button>'}).join('')+'</div>'+(tipo==='perso'?'<p class="nota">Depois é só mandar a foto ou a ideia no WhatsApp. A gente mostra a arte antes de fazer.</p>':'');$('#extra').innerHTML=h;
  $('#ops').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var o=b.textContent;if(!x.multi){sel=[o]}else{var i=sel.indexOf(o);if(i>-1)sel.splice(i,1);else sel.push(o)}montaExtra();msg()})}
@@ -391,7 +441,7 @@ function hm(m){var h=Math.floor(m/60),r=m%60;return h+'h'+(r?('0'+r).slice(-2):'
 function status(){var d=new Date(),dia=d.getDay(),min=d.getHours()*60+d.getMinutes(),h=H[dia],txt,aberto=false;
  if(h&&min>=h[0]&&min<h[1]){aberto=true;txt='Aberto agora, fecha às '+hm(h[1])}
  else{var k=dia,add=0;if(h&&min<h[0]){txt='Fechado agora, abre hoje às '+hm(h[0])}else{do{k=(k+1)%7;add++}while(!H[k]);txt='Fechado agora, abre '+(add===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][k])+' às '+hm(H[k][0])}}
- $('#statusTxt').textContent=aberto?'Aberto agora':'Fechado agora';$('#status').classList.toggle('fechado',!aberto);$('#lojaStatus').textContent=txt;
+ $('#statusTxt').textContent=aberto?'Aberto agora':'Fechado agora';$('#appStatus').classList.toggle('fechado',!aberto);$('#appStatusTxt').textContent=aberto?'Loja aberta agora':txt.replace('Fechado agora, ','Loja fechada · ');$('#status').classList.toggle('fechado',!aberto);$('#lojaStatus').textContent=txt;
  document.querySelectorAll('#horas tr').forEach(function(tr){tr.classList.toggle('hoje',tr.dataset.d.split(',').indexOf(String(dia))>-1)})}
 status();setInterval(status,60000);msg();
 })();
